@@ -2,6 +2,7 @@ from flask import Flask, render_template , session, redirect , url_for, abort
 from auth import auth_bp
 from data_uzivatele import uzivatele
 app = Flask(__name__)
+from db.db import init_db, close_db
 
 #Registrace Blue Prints
 app.register_blueprint(auth_bp)
@@ -22,6 +23,11 @@ def admin():
     if session.get("uzivatel.role") != "admin":
         abort(403)
     return render_template("admin.html",uzivatele=uzivatele)
+
+@app.cli.command('initdb')
+def initdb():
+    init_db()
+    print("Databaze pokeapp")
 
 
 

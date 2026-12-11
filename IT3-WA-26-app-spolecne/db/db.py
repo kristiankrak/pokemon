@@ -1,7 +1,6 @@
 import sqlite3
-
-import g
-from flask import Path, current_app
+from pathlib import (Path)
+from flask import current_app, g
 from pip._internal.network import session
 
 
